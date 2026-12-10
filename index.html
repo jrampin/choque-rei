@@ -53,17 +53,18 @@ svg{width:100%;height:auto;display:block}
 #ln .t{font-weight:700;margin-bottom:4px}#ln .h2h{color:var(--mut);font-size:.82rem;margin-top:6px}
 .tt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}.tt th,.tt td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;font-variant-numeric:tabular-nums}.tt td:first-child,.tt th:first-child{text-align:left}.tt .w{font-weight:700}.tt tfoot td{font-weight:700;border-bottom:0}
 @media(max-width:560px){.leg2{margin-left:0}}
+#duel{min-height:0}#duel .dl{display:inline-block;margin:0 0 10px;padding:6px 12px;border-radius:8px;font-weight:700;color:#fff;animation:pop .7s ease}
 .note{color:var(--mut);font-size:.78rem;margin-top:22px}
 </style></head><body><main>
 <h1>Choque-Rei: quem liderava o confronto direto</h1>
 <p class="sub">Palmeiras × São Paulo, vitórias, gols e títulos de 1930 a 2026</p>
 <div class="year" id="yr">1930</div>
-<div class="lead" id="ld"></div>
+<div class="lead" id="ld"></div><div id="duel"></div>
 <div class="row"><div class="name" style="color:var(--pal)">Palmeiras<small id="tp"></small></div><div class="track"><div class="bar" id="bp" style="background:var(--pal)">0</div></div></div>
 <div class="shelf" id="shp"></div>
 <div class="row"><div class="name" style="color:var(--sp)">São Paulo<small id="ts"></small></div><div class="track"><div class="bar" id="bs" style="background:var(--sp)">0</div></div></div>
 <div class="shelf" id="shs"></div>
-<div class="draws" id="dr"></div>
+<div class="draws" id="dr"></div><div class="draws" id="dueln" style="margin-top:-12px"></div>
 <div class="ctl"><button id="pl">▶ Play</button><select id="sp" aria-label="Velocidade"><option value="1600" selected>Lento</option><option value="900">Normal</option><option value="400">Rápido</option></select><input type="range" id="sl" min="0" value="0" aria-label="Ano"></div>
 <h2>Quem liderava ao fim de cada ano</h2>
 <div id="strip"></div>
@@ -114,6 +115,12 @@ const VX={shp:{1931:1,1935:1,1937:1,1939:1,1949:1,1951:1,1953:1,1954:1,1961:1,19
 function medal(id,B,L,y){let s=0,b=0;const X=VX[id];for(let k=1930;k<=y;k++){const m=med(B[k],L[k],k);s+=m.s+(X[k]||0);b+=m.b}const n=med(B[y],L[y],y);n.s+=X[y]||0;
 $(id).insertAdjacentHTML("beforeend",(s?'<span class="sv'+(n.s?' newm':'')+'">🥈 Vices '+s+'</span>':'')+(b?'<span class="bz'+(n.b?' newm':'')+'">🥉 3º lugar '+b+'</span>':''))}
 const PEN={1988:"s",2019:"s",2022:"s",2024:"s"};
+const PVP=[1931,1935,1937,1939,1949,1951,1953,1954,1961,1964,1965,1969,1970,1971,1986,1992,1995,1999,2015,2018,2021,2025],PVS=[1930,1932,1933,1934,1938,1941,1944,1950,1952,1956,1958,1962,1963,1967,1972,1978,1982,1983,1994,1996,1997,2003,2006,2019,2022],P3=[1930,1941,1943,1945,1973,1975,1977,1979,1982,1991,2006,2009,2011,2014,2017,2019],P4=[1938,1952,1955,1956,1957,1958,1960,1962,1967,1978,1981,1983,1984,1987,1990,1997,1998,2000,2003,2004,2016],S3=[1942,1954,1955,1959,1961,1969,1984,1988,1993,1999,2007,2008,2012,2013,2018,2025,2026],S4=[1947,1951,1977,1995,2009,2010,2011,2015,2017],CBP={1992:"Semifinal",1996:"Vice",1997:"Semifinal",1999:"Semifinal",2018:"Semifinal"},CBS={2000:"Vice",2002:"Semifinal",2012:"Semifinal",2015:"Semifinal",2020:"Semifinal",2022:"Semifinal"};
+function duels(y){const o=[],has=(T,c)=>(T[y]||[]).includes(c);
+if(has(TP,"Paulista")&&PVS.includes(y))o.push(["p","Paulista"]);if(has(TS,"Paulista")&&PVP.includes(y))o.push(["s","Paulista"]);
+if(BP[y]&&BP[y][0]=="C"&&BS[y]=="V")o.push(["p","Brasileirão"]);if(BS[y]&&BS[y][0]=="C"&&BP[y]=="V")o.push(["s","Brasileirão"]);
+if(LP[y]==6&&LS[y]==5)o.push(["p","Libertadores"]);if(LS[y]==6&&LP[y]==5)o.push(["s","Libertadores"]);
+if(has(TP,"Copa do Brasil")&&CBS[y]=="Vice")o.push(["p","Copa do Brasil"]);if(has(TS,"Copa do Brasil")&&CBP[y]=="Vice")o.push(["s","Copa do Brasil"]);return o}
 function shelf(id,T,y,base){const c={...base};for(let k=1930;k<=y;k++)(T[k]||[]).forEach(t=>c[t]=(c[t]||0)+1);const nw=T[y]||[],tot=Object.values(c).reduce((a,b)=>a+b,0);
 $(id).innerHTML=(tot?'<span class="tot">🏆 '+tot+'</span>':'')+K.filter(k=>c[k]).map(k=>'<span class="'+(nw.includes(k)?'new':'')+'">'+k+' '+c[k]+'</span>').join("")}
 let p=0,s=0,d=0,gp=0,gs=0,tp=0,ts=0;const D=[];
@@ -147,6 +154,8 @@ const m1=chart("ch","l","a"),m2=chart("ch2","g","b");
 function show(i){const e=D[i],y=e.y;$("sl").value=i;$("yr").textContent=y;
 $("bp").style.width=(e.p/MAX*100)+"%";$("bs").style.width=(e.s/MAX*100)+"%";
 $("bp").textContent=e.p;$("bs").textContent=e.s;
+{const dd=duels(y);$("duel").innerHTML=dd.map(([w,c])=>`<span class="dl" style="background:var(--${w=="p"?"pal":"sp"})">⚔️ ${w=="p"?(y<1942?"Palestra Itália":"Palmeiras"):"São Paulo"} campeão ${c=="Paulista"?"paulista":"da "+c} em cima do ${w=="p"?"São Paulo":(y<1942?"Palestra Itália":"Palmeiras")}</span>`).join(" ");
+let a=0,b=0;for(let k=1930;k<=y;k++)duels(k).forEach(([w])=>w=="p"?a++:b++);$("dueln").textContent=(a||b)?"Títulos com o rival como vice: Palmeiras "+a+" × "+b+" São Paulo":"";}
 shelf("shp",TP,y,{Paulista:3});shelf("shs",TS,y,{});medal("shp",BP,LP,y);medal("shs",BS,LS,y);
 const pp=Object.keys(PEN).filter(k=>k<=y),pa=pp.filter(k=>PEN[k]=="p").length,pb=pp.length-pa;
 $("dr").textContent=e.d+" empates"+(pp.length?" (nos pênaltis: Palmeiras "+pa+" × "+pb+" São Paulo)":"")+" · gols: "+e.gp+" × "+e.gs+" (saldo "+(e.g>0?"Palmeiras "+f(e.g):e.g<0?"São Paulo "+f(-e.g):"zerado")+")";
@@ -154,7 +163,7 @@ const L=$("ld");L.style.color=col(e.l);L.textContent=e.l>0?"Palmeiras lidera por
 [strip,$("lp"),$("ls"),$("fp"),$("fs")].forEach(c=>[...c.children].forEach((x,j)=>x.classList.toggle("on",j===i)));
 const a=LP[y],b=LS[y];
 const li=(v,n)=>y<1960?"Não existia":v?lab(v,y,n):"Não disputou",br=v=>v?fl(v):y<1959?"Não existia":(y<=1970?"Não disputou":"—");
-const PVP=[1931,1935,1937,1939,1949,1951,1953,1954,1961,1964,1965,1969,1970,1971,1986,1992,1995,1999,2015,2018,2021,2025],PVS=[1930,1932,1933,1934,1938,1941,1944,1950,1952,1956,1958,1962,1963,1967,1972,1978,1982,1983,1994,1996,1997,2003,2006,2019,2022],P3=[1930,1941,1943,1945,1973,1975,1977,1979,1982,1991,2006,2009,2011,2014,2017,2019],P4=[1938,1952,1955,1956,1957,1958,1960,1962,1967,1978,1981,1983,1984,1987,1990,1997,1998,2000,2003,2004,2016],S3=[1942,1954,1955,1959,1961,1969,1984,1988,1993,1999,2007,2008,2012,2013,2018,2025,2026],S4=[1947,1951,1977,1995,2009,2010,2011,2015,2017],CBP={1992:"Semifinal",1996:"Vice",1997:"Semifinal",1999:"Semifinal",2018:"Semifinal"},CBS={2000:"Vice",2002:"Semifinal",2012:"Semifinal",2015:"Semifinal",2020:"Semifinal",2022:"Semifinal"};
+
 const cmp=(T,V,A,B)=>(T[y]||[]).includes("Paulista")?"Campeão":V.includes(y)?"Vice":A.includes(y)?"3º":B.includes(y)?"4º":"—",cdb=(T,C)=>y<1989?"Não existia":(T[y]||[]).includes("Copa do Brasil")?"Campeão":C[y]||"—";
 $("ln").innerHTML=`<div class="t">Em ${y}</div><div style="overflow-x:auto"><table><tr><th></th><th>Brasileirão</th><th>Libertadores</th><th>Copa do Brasil</th><th>Paulista</th></tr><tr><td style="color:var(--pal);font-weight:600">Palmeiras</td><td>${br(BP[y])}</td><td>${li(a,"Palmeiras")}</td><td>${cdb(TP,CBP)}</td><td>${cmp(TP,PVP,P3,P4)}</td></tr><tr><td style="color:var(--sp);font-weight:600">São Paulo</td><td>${br(BS[y])}</td><td>${li(b,"São Paulo")}</td><td>${cdb(TS,CBS)}</td><td>${cmp(TS,PVS,S3,S4)}</td></tr></table></div>`+(LH[y]?'<div class="h2h">Choque-Rei na Libertadores: '+LH[y]+"</div>":"")+((TP[y]||TS[y])?'<div class="h2h">🏆 Títulos no ano: '+[TP[y]?"Palmeiras ("+[...new Set(TP[y])].join(", ")+")":"",TS[y]?"São Paulo ("+[...new Set(TS[y])].join(", ")+")":""].filter(Boolean).join(" · ")+"</div>":"");
 m1(i);m2(i)}
