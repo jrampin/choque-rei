@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Choque-Rei: corrida do confronto direto</title>
+<meta name="claude:search" content="Posição final no Brasileirão de cada clube, corrida animada do confronto direto entre Palmeiras e São Paulo (Choque-Rei) de 1930 a 2026: vitórias acumuladas, saldo de gols, faixa de quem liderava em cada ano e linha do tempo da Libertadores de cada clube. Parecida com um bar chart race de futebol, com notas sobre público.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf7;--fg:#1a1a1a;--mut:#6b6b66;--bd:#dcdcd4;--pal:#1b7a43;--sp:#d7263d;--tie:#a5a59c;--gold:#d4a017;--silver:#a9b0b8;--bronze:#b87333;--lgreen:#8fd19e;--rest:#d3d3cb;--q3:#7fa7c9;--q2:#a9c4dc;--q1:#d3e1ee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#ececea;--mut:#9a9a94;--bd:#33343a;--pal:#3cb46e;--sp:#f0505f;--tie:#5a5b60;--gold:#f0c040;--silver:#c3c9d0;--bronze:#cd8a4b;--lgreen:#5fae73;--rest:#3a3b40;--q3:#4f7ea6;--q2:#3d5f7d;--q1:#2c4357;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#ececea;--mut:#9a9a94;--bd:#33343a;--pal:#3cb46e;--sp:#f0505f;--tie:#5a5b60;--gold:#f0c040;--silver:#c3c9d0;--bronze:#cd8a4b;--lgreen:#5fae73;--rest:#3a3b40;--q3:#4f7ea6;--q2:#3d5f7d;--q1:#2c4357;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:1.5rem;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 20px;font-size:.9rem}
+.year{font-size:3.2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.lead{font-size:1.05rem;font-weight:600;margin:6px 0 16px;min-height:1.5em}
+.row{display:grid;grid-template-columns:128px 1fr;gap:10px;align-items:center;margin:8px 0}
+.name{font-weight:600}.name small{font-weight:500;color:var(--gold);font-size:.8rem;margin-left:4px}
+.track{background:var(--bd);border-radius:8px;height:38px;overflow:hidden}
+.bar{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;border-radius:8px;transition:width .6s ease;min-width:34px;box-sizing:border-box}
+.draws{color:var(--mut);font-size:.9rem;margin:2px 0 18px 138px}
+.ctl{display:flex;gap:10px;align-items:center;margin:14px 0}
+button,select{font:inherit;border-radius:8px;padding:8px 14px}
+button{background:var(--fg);color:var(--bg);border:0;cursor:pointer}
+select{background:var(--bg);color:var(--fg);border:1px solid var(--bd)}
+input[type=range]{flex:1}
+h2{font-size:1rem;margin:24px 0 6px}
+#strip{display:flex;border-radius:6px;overflow:hidden;border:1px solid var(--bd)}.lr{display:flex;align-items:flex-end;gap:1px;border-bottom:1px solid var(--bd)}
+#strip{height:34px}.lr{height:44px}.lr i{border-radius:2px 2px 0 0;min-height:0}
+#strip i,.lr i{flex:1;cursor:pointer}#strip i.on,.lr i.on{outline:2px solid var(--fg);outline-offset:-2px;z-index:1}
+.ax{display:flex;justify-content:space-between;color:var(--mut);font-size:.75rem;margin-top:3px}
+.lb{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;margin:5px 0;font-size:.85rem;font-weight:600}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--mut);margin-top:6px}
+.leg b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#ln{margin-top:8px;font-size:.92rem;min-height:2.6em}
+svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.card{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:.9rem}.card b{font-size:1.25rem;display:block}
+.pb{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin:4px 0;font-size:.85rem}
+.pb div+div{background:var(--bd);border-radius:6px;height:22px}.pb i{display:flex;align-items:center;justify-content:flex-end;height:100%;border-radius:6px;color:#fff;padding-right:8px;font-style:normal;font-weight:600;font-size:.8rem;box-sizing:border-box}
+.pub{font-size:.88rem;color:var(--mut)}.pub p{margin:8px 0}.pub strong{color:var(--fg)}
+#ln{white-space:pre-line}.ax.o{margin-left:86px}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.ev .card{font-size:.85rem}.ev .card div{margin:6px 0;color:var(--mut)}.ev .card div strong{color:var(--fg)}
+@media(max-width:560px){.ev{grid-template-columns:1fr}}
+.leg2{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.8rem;color:var(--mut);margin:8px 0 0 86px}
+.leg2 .st{display:inline-flex;align-items:flex-end;gap:2px;height:16px;margin:0 4px;vertical-align:-3px}.leg2 .st i{width:7px;background:var(--mut);border-radius:1px}.leg2 .st i.g{background:var(--gold)}.leg2 b.gd{color:var(--gold);width:auto;height:auto;display:inline;margin:0}
+.shelf{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px 138px;min-height:22px}.shelf span{font-size:.75rem;border:1px solid var(--bd);border-radius:999px;padding:1px 8px;white-space:nowrap}.shelf span.new{background:var(--gold);color:#1a1a1a;border-color:var(--gold);animation:pop .6s ease}.shelf span.sv.newm{background:var(--silver);border-color:var(--silver);color:#1a1a1a;animation:pop .6s ease}.shelf span.bz.newm{background:var(--bronze);border-color:var(--bronze);color:#fff;animation:pop .6s ease}
+.shelf .tot{font-weight:700}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media(max-width:560px){.shelf{margin-left:0}}
+.leg2 b{display:inline-block;width:16px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.leg2 b.e{border:1px dashed var(--mut);box-sizing:border-box}
+.hint{color:var(--mut);font-size:.8rem;margin:0 0 6px}
+#ln{white-space:normal;margin-top:14px;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;min-height:0}
+#ln table{width:100%;border-collapse:collapse;font-size:.88rem}#ln th,#ln td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--bd)}#ln tr:last-child td{border-bottom:0}#ln th{color:var(--mut);font-weight:600;font-size:.78rem}
+#ln .t{font-weight:700;margin-bottom:4px}#ln .h2h{color:var(--mut);font-size:.82rem;margin-top:6px}
+.tt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}.tt th,.tt td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;font-variant-numeric:tabular-nums}.tt td:first-child,.tt th:first-child{text-align:left}.tt .w{font-weight:700}.tt tfoot td{font-weight:700;border-bottom:0}
+@media(max-width:560px){.leg2{margin-left:0}}
+.note{color:var(--mut);font-size:.78rem;margin-top:22px}
+</style></head><body><main>
+<h1>Choque-Rei: quem liderava o confronto direto</h1>
+<p class="sub">Palmeiras × São Paulo, vitórias, gols e títulos de 1930 a 2026</p>
+<div class="year" id="yr">1930</div>
+<div class="lead" id="ld"></div>
+<div class="row"><div class="name" style="color:var(--pal)">Palmeiras<small id="tp"></small></div><div class="track"><div class="bar" id="bp" style="background:var(--pal)">0</div></div></div>
+<div class="shelf" id="shp"></div>
+<div class="row"><div class="name" style="color:var(--sp)">São Paulo<small id="ts"></small></div><div class="track"><div class="bar" id="bs" style="background:var(--sp)">0</div></div></div>
+<div class="shelf" id="shs"></div>
+<div class="draws" id="dr"></div>
+<div class="ctl"><button id="pl">▶ Play</button><select id="sp" aria-label="Velocidade"><option value="1600" selected>Lento</option><option value="900">Normal</option><option value="400">Rápido</option></select><input type="range" id="sl" min="0" value="0" aria-label="Ano"></div>
+<h2>Quem liderava ao fim de cada ano</h2>
+<div id="strip"></div>
+<div class="ax"><span>1930</span><span>1950</span><span>1970</span><span>1990</span><span>2010</span><span>2026</span></div>
+<div class="leg"><span><b style="background:var(--pal)"></b>Palmeiras à frente</span><span><b style="background:var(--sp)"></b>São Paulo à frente</span><span><b style="background:var(--tie)"></b>Empatados</span></div>
+<h2>Brasileirão: onde cada um terminou</h2>
+<p class="hint">Até 2002 o campeonato tinha mata-mata; desde 2003 é por pontos corridos.</p>
+<p class="hint">Toque num ano para ver o detalhe.</p>
+<div class="lb"><span style="color:var(--pal)">Palmeiras</span><div class="lr" id="fp"></div></div>
+<div class="lb"><span style="color:var(--sp)">São Paulo</span><div class="lr" id="fs"></div></div>
+<div class="ax o"><span>1930</span><span>1950</span><span>1970</span><span>1990</span><span>2010</span><span>2026</span></div><div class="leg2"><span><b style="background:var(--gold)"></b>Campeão</span><span><b style="background:var(--silver)"></b>Vice</span><span><b style="background:var(--bronze)"></b>3º (desde 2003)</span><span><b style="background:var(--lgreen)"></b>4º ou semifinal</span><span><b style="background:var(--rest)"></b>Fora do G4</span><span><b style="background:repeating-linear-gradient(45deg,var(--tie) 0 3px,transparent 3px 6px)"></b>Série B</span></div>
+<h2>Libertadores: até onde cada um chegou em cada ano</h2>
+<div class="lb"><span style="color:var(--pal)">Palmeiras</span><div class="lr" id="lp"></div></div>
+<div class="lb"><span style="color:var(--sp)">São Paulo</span><div class="lr" id="ls"></div></div>
+<div class="ax o"><span>1930</span><span>1950</span><span>1970</span><span>1990</span><span>2010</span><span>2026</span></div><div class="leg2"><span><b style="background:var(--gold)"></b>Campeão</span><span><b style="background:var(--silver)"></b>Vice</span><span><b style="background:var(--lgreen)"></b>Semifinal</span><span><b style="background:var(--q3)"></b>Quartas</span><span><b style="background:var(--q2)"></b>Oitavas</span><span><b style="background:var(--q1)"></b>Fase de grupos</span></div>
+<div id="ln"></div>
+<h2>Vantagem (vitórias do Palmeiras − vitórias do São Paulo)</h2>
+<svg id="ch" viewBox="0 0 700 200" role="img" aria-label="Gráfico da vantagem em vitórias ao longo dos anos"></svg>
+<div class="ax" style="margin:0 3.4%"><span>1930</span><span>1950</span><span>1970</span><span>1990</span><span>2010</span><span>2026</span></div>
+<h2>Saldo de gols acumulado (gols do Palmeiras − gols do São Paulo)</h2>
+<svg id="ch2" viewBox="0 0 700 200" role="img" aria-label="Gráfico do saldo de gols acumulado ao longo dos anos"></svg>
+<div class="ax" style="margin:0 3.4%"><span>1930</span><span>1950</span><span>1970</span><span>1990</span><span>2010</span><span>2026</span></div>
+<div class="stats" id="st"></div>
+
+<h2>Público em casa no Brasileirão, ano a ano</h2>
+<svg id="pubc" viewBox="0 0 700 230" role="img" aria-label="Média de público em casa no Brasileirão por ano"></svg>
+<div class="leg2" style="margin-left:0"><span><b style="background:var(--pal)"></b>Palmeiras</span><span><b style="background:var(--sp)"></b>São Paulo</span><span><b style="background:var(--gold);border-radius:50%;width:11px;height:11px"></b>Ano com título (clique/passe o mouse para ver qual)</span></div>
+<p class="hint" style="margin-top:6px">Média por jogo em casa (Transfermarkt). Anos sem linha têm dados incompletos; 2020 foi sem público.</p>
+<p class="note">Fontes: Wikipédia, CBF, sites dos clubes e imprensa (356 jogos até 12/09/2026).</p>
+</main>
+<script>
+const S={1930:"2-2 2-2 2-2",1931:"3-2 2-2 0-4",1932:"3-2",1933:"1-1 3-2 1-0",1934:"2-0 0-1 0-1",1935:"2-2",1936:"3-0",1937:"0-0 1-0",1938:"2-1 4-2 3-0 2-1 1-0",1939:"0-6 2-1 1-2",1940:"3-1 3-1 4-1",1941:"0-0 1-2",1942:"1-1 2-1 0-1 3-1",1943:"1-2 0-0 0-0",1944:"1-2 3-3 3-1",1945:"1-0 0-1 1-1",1946:"2-1 1-1 0-1",1947:"1-2 4-3 1-1",1948:"1-2 3-3",1949:"1-2 1-5 2-4",1950:"3-2 0-0 2-2 2-0",1951:"1-1 2-0 3-2 0-1",1952:"3-0 1-1 1-0 1-1 1-2 2-2",1953:"4-0 1-1 1-3",1954:"1-2 1-0 1-1 1-2",1955:"1-1 1-0 2-0",1956:"2-2 2-0 1-2 0-3 0-5 3-5",1957:"0-1 3-3 1-1 0-0 2-4 0-1",1958:"2-5 4-3 1-1 2-2",1959:"3-0 3-4 2-0 0-2",1960:"4-1 1-0 2-2 2-0",1961:"1-1 0-0 0-0",1962:"1-2 1-1 1-2 0-1 2-3 0-1",1963:"1-2 1-3 1-0",1964:"3-0 0-0 2-5",1965:"2-0 5-0 1-0 2-1",1966:"2-4 4-2 3-0",1967:"1-1 1-1 0-0",1968:"1-2 1-0 1-1 2-3",1969:"1-3 3-0 1-0 1-2",1970:"1-1 1-1 0-1 1-0 2-0",1971:"1-2 0-1 1-1",1972:"0-0 0-0 0-0 0-0 0-2",1973:"0-0 0-0 1-1 1-2",1974:"0-0 0-2 1-2 1-0 1-1 2-1",1975:"0-1 1-1 0-0 0-0",1976:"0-0 1-1 1-0 1-0 2-1",1977:"3-2 1-3 1-3 0-0 2-0",1978:"0-0 1-1 0-0",1979:"2-0 0-1 0-1 1-1 0-2",1980:"0-1 0-4 0-3",1981:"3-0 0-1 2-6",1982:"2-0 3-1",1983:"1-1 1-2 2-2 0-1",1984:"1-0 2-0 2-1 1-1",1985:"2-2 4-4 2-3 2-1",1986:"1-1 1-5 0-0 2-2",1987:"1-0 0-0 0-0 1-3 2-1",1988:"1-3 1-2 1-0 1-1",1989:"1-1 2-2",1990:"2-0 2-1",1991:"0-0 2-4 0-0",1992:"4-0 0-1 3-0 2-4 1-2",1993:"0-0 0-2 2-1 1-1 2-0",1994:"1-2 0-0 3-2 1-2 2-2",1995:"2-1 0-1 0-0 1-0 2-0",1996:"2-0 3-2 2-1",1997:"1-0 2-4 1-4 2-0",1998:"2-1 0-1 1-2 1-3 2-1",1999:"4-4 1-5 0-0",2000:"1-2 1-2 2-3 0-3 1-1 2-1",2001:"0-3 1-0",2002:"4-2 1-1 2-2 0-2 2-2 1-1",2004:"2-1 1-2",2005:"0-3 0-1 0-2 3-3 2-1",2006:"2-4 1-1 1-2 1-4 3-1",2007:"1-3 0-0 0-1",2008:"4-1 1-2 2-0 1-2 2-2",2009:"0-1 0-0 0-0",2010:"2-0 0-1 0-2",2011:"1-1 1-1 1-0",2012:"3-3 1-1 0-3",2013:"0-0",2014:"2-0 1-2 0-2",2015:"3-0 4-0 1-1",2016:"2-0 0-1 2-1",2017:"3-0 0-2 4-2",2018:"2-0 3-1 2-0",2019:"1-0 0-0 0-0 1-1 3-0",2020:"0-0 0-2",2021:"1-1 0-1 0-0 0-2 0-0 1-1 3-0 0-2",2022:"1-0 1-3 4-0 2-1 0-1 2-1 0-0",2023:"0-0 2-0 0-1 1-2 5-0",2024:"0-0 1-1 0-0 2-1",2025:"0-0 1-0 1-0 3-2",2026:"3-1 2-1 1-0 2-0"};
+const LP={1961:5,1968:5,1971:4,1973:1,1974:1,1979:1,1994:2,1995:3,1999:6,2000:5,2001:4,2005:2,2006:2,2009:3,2013:2,2016:1,2017:2,2018:4,2019:3,2020:6,2021:6,2022:4,2023:4,2024:2,2025:5,2026:6};
+const LS={1972:4,1974:5,1978:1,1982:1,1987:1,1992:6,1993:6,1994:5,2004:4,2005:6,2006:5,2007:2,2008:3,2009:3,2010:4,2013:2,2015:2,2016:4,2019:1,2020:1,2021:3,2024:3,2025:3};
+const ST=["","Fase de grupos","Oitavas","Quartas","Semifinal","Vice-campeão","Campeão"];
+const LH={1974:"fase de grupos, São Paulo venceu os dois (2×0 e 2×1)",1994:"oitavas, São Paulo avançou (0×0 e 2×1)",2005:"oitavas, São Paulo avançou (1×0 e 2×0)",2006:"oitavas, São Paulo avançou (1×1 e 2×1)",2021:"quartas, Palmeiras avançou (1×1 e 3×0)"};
+const BP={1960:"CTaça Brasil",1967:"CRobertão",1969:"CRobertão",1971:"O7º",1972:"C",1973:"C",1974:"O11º",1975:"O9º",1976:"O7º",1977:"O6º",1978:"V",1979:"G3º",1980:"O13º",1981:"O31º",1982:"O1ª fase",1983:"O9º",1984:"O20º",1985:"O24º",1986:"O10º",1987:"O8º",1988:"O16º",1989:"O5º",1990:"Oquartas",1991:"O6º",1992:"O11º",1993:"C",1994:"C",1995:"O5º",1996:"O7º",1997:"V",1998:"Oquartas",1999:"O10º",2000:"Oquartas",2001:"O12º",2002:"O24º, rebaixado",2003:"Bcampeão",2004:"G4º",2005:"G4º",2006:"O16º",2007:"O7º",2008:"G4º",2009:"O5º",2010:"O10º",2011:"O11º",2012:"O18º, rebaixado",2013:"Bcampeão",2014:"O16º",2015:"O9º",2016:"C",2017:"V",2018:"C",2019:"G3º",2020:"O7º",2021:"G3º",2022:"C",2023:"C",2024:"V",2025:"V",2026:"V"};
+const BS={1971:"V",1972:"O9º",1973:"V",1974:"O10º",1975:"O5º",1976:"O25º",1977:"C",1978:"O19º",1980:"O9º",1981:"V",1982:"O6º (quartas)",1983:"O5º (quartas)",1984:"O17º",1985:"O22º",1986:"C",1987:"O6º",1988:"O11º",1989:"V",1990:"V",1991:"C",1992:"O5º",1993:"O4º na classificação geral",1994:"O6º (quartas)",1995:"O12º",1996:"O11º",1997:"O12º",1998:"O15º",1999:"Gsemifinal",2000:"Ooitavas",2001:"Oquartas",2002:"Oquartas",2003:"G3º",2004:"G3º",2005:"O11º",2006:"C",2007:"C",2008:"C",2009:"G3º",2010:"O9º",2011:"O6º",2012:"G4º",2013:"O9º",2014:"V",2015:"G4º",2016:"O10º",2017:"O13º",2018:"O5º",2019:"O6º",2020:"G4º",2021:"O13º",2022:"O9º",2023:"O11º",2024:"O6º",2025:"O8º",2026:"O11º"};
+const fl=c=>{const k=c[0],r=c.slice(1);return k=="C"?"Campeão"+(r?" ("+r+")":""):k=="V"?"Vice-campeão":k=="G"?(r=="semifinal"?"Semifinal":r):k=="B"?"Série B ("+r+")":(r=="quartas"?"Quartas de final":r||"fora do G4 (posição exata não registrada)")};
+const fh=c=>!c?0:({C:100,V:80,G:60,O:30,B:22})[c[0]];const fcol=(c,v)=>!c?'transparent':c[0]=='C'?'var(--gold)':c[0]=='V'?'var(--silver)':c[0]=='G'?(/3/.test(c)?'var(--bronze)':'var(--lgreen)'):c[0]=='B'?'repeating-linear-gradient(45deg,var(--tie) 0 3px,transparent 3px 6px)':'var(--rest)';
+const $=id=>document.getElementById(id),f=n=>n>0?"+"+n:""+n;
+const lab=(v,y,n)=>n=="São Paulo"&&y==2019?"Pré-Libertadores":ST[v];
+const K=["Mundial","Copa Rio","Libertadores","Sul-Americana","Recopa","Brasileirão","Copa do Brasil","Supercopa","Paulista"];
+const TP={1932:["Paulista"],1933:["Paulista"],1934:["Paulista"],1936:["Paulista"],1940:["Paulista"],1942:["Paulista"],1944:["Paulista"],1947:["Paulista"],1950:["Paulista"],1951:["Copa Rio"],1959:["Paulista"],1960:["Brasileirão"],1963:["Paulista"],1966:["Paulista"],1967:["Brasileirão","Brasileirão"],1969:["Brasileirão"],1972:["Brasileirão","Paulista"],1973:["Brasileirão"],1974:["Paulista"],1976:["Paulista"],1993:["Brasileirão","Paulista"],1994:["Brasileirão","Paulista"],1996:["Paulista"],1998:["Copa do Brasil"],1999:["Libertadores"],2008:["Paulista"],2012:["Copa do Brasil"],2015:["Copa do Brasil"],2016:["Brasileirão"],2018:["Brasileirão"],2020:["Libertadores","Copa do Brasil","Paulista"],2021:["Libertadores"],2022:["Brasileirão","Recopa","Paulista"],2023:["Brasileirão","Supercopa","Paulista"],2024:["Paulista"],2026:["Libertadores","Copa do Brasil","Paulista"]};
+const TS={1931:["Paulista"],1943:["Paulista"],1945:["Paulista"],1946:["Paulista"],1948:["Paulista"],1949:["Paulista"],1953:["Paulista"],1957:["Paulista"],1970:["Paulista"],1971:["Paulista"],1975:["Paulista"],1977:["Brasileirão"],1980:["Paulista"],1981:["Paulista"],1985:["Paulista"],1986:["Brasileirão"],1987:["Paulista"],1989:["Paulista"],1991:["Brasileirão","Paulista"],1992:["Libertadores","Mundial","Paulista"],1993:["Libertadores","Mundial","Recopa"],1994:["Recopa"],1998:["Paulista"],2000:["Paulista"],2005:["Libertadores","Mundial","Paulista"],2006:["Brasileirão"],2007:["Brasileirão"],2008:["Brasileirão"],2012:["Sul-Americana"],2021:["Paulista"],2023:["Copa do Brasil"],2024:["Supercopa"]};
+function med(b,l,y){return{s:(b&&b[0]=="V"?1:0)+(l==5?1:0),b:(y>=2003&&b&&b[0]=="G"&&/3/.test(b)?1:0)}}
+function medal(id,B,L,y){let s=0,b=0;for(let k=1930;k<=y;k++){const m=med(B[k],L[k],k);s+=m.s;b+=m.b}const n=med(B[y],L[y],y);
+$(id).insertAdjacentHTML("beforeend",(s?'<span class="sv'+(n.s?' newm':'')+'">🥈 Vices '+s+'</span>':'')+(b?'<span class="bz'+(n.b?' newm':'')+'">🥉 3º lugar '+b+'</span>':''))}
+const PEN={1988:"s",2019:"s",2022:"s",2024:"s"};
+function shelf(id,T,y,base){const c={...base};for(let k=1930;k<=y;k++)(T[k]||[]).forEach(t=>c[t]=(c[t]||0)+1);const nw=T[y]||[],tot=Object.values(c).reduce((a,b)=>a+b,0);
+$(id).innerHTML=(tot?'<span class="tot">🏆 '+tot+'</span>':'')+K.filter(k=>c[k]).map(k=>'<span class="'+(nw.includes(k)?'new':'')+'">'+k+' '+c[k]+'</span>').join("")}
+let p=0,s=0,d=0,gp=0,gs=0,tp=0,ts=0;const D=[];
+for(let y=1930;y<=2026;y++){(S[y]||"").split(" ").filter(Boolean).forEach(m=>{const[a,b]=m.split("-").map(Number);gp+=a;gs+=b;a>b?p++:a<b?s++:d++});if(LP[y]==6)tp++;if(LS[y]==6)ts++;D.push({y,p,s,d,gp,gs,l:p-s,g:gp-gs,tp,ts})}
+const N=D.length,MAX=Math.max(p,s)+2;
+const col=l=>l>0?"var(--pal)":l<0?"var(--sp)":"var(--tie)";
+$("sl").max=N-1;
+const strip=$("strip");
+D.forEach((e,i)=>{const x=document.createElement("i");x.style.background=col(e.l);x.title=e.y+": "+(e.l>0?"Palmeiras +"+e.l:e.l<0?"São Paulo +"+(-e.l):"empatados");x.onclick=()=>{stop();show(i)};strip.appendChild(x)});
+const lcol=(v,c)=>!v?"transparent":v==6?"var(--gold)":"color-mix(in srgb, var("+c+") "+[25,40,55,70,100][v-1]+"%, transparent)";
+function lrow(id,L,c,n){D.forEach((e,i)=>{const x=document.createElement("i"),v=L[e.y]||0;x.style.background=["transparent","var(--q1)","var(--q2)","var(--q3)","var(--lgreen)","var(--silver)","var(--gold)"][v];x.style.height=[0,18,34,50,66,82,100][v]+"%";x.title=e.y+" · "+n+": "+(v?lab(v,e.y,n):"não disputou");x.onclick=()=>{stop();show(i)};$(id).appendChild(x)})}
+lrow("lp",LP,"--pal","Palmeiras");lrow("ls",LS,"--sp","São Paulo");
+function frow(id,M,c,n){D.forEach((e,i)=>{const x=document.createElement("i"),v=M[e.y];x.style.background=fcol(v,c);x.style.height=fh(v)+"%";x.title=e.y+" · "+n+": "+(v?fl(v):"sem dado");x.onclick=()=>{stop();show(i)};$(id).appendChild(x)})}
+frow("fp",BP,"--pal","Palmeiras");frow("fs",BS,"--sp","São Paulo");
+const W=700,H=200,pad=24,X=i=>pad+i*(W-2*pad)/(N-1);
+function chart(id,key,u){const v=D.map(e=>e[key]),hi=Math.max(...v),lo=Math.min(...v),mx=hi+1,mn=lo-1,Yc=x=>pad+(mx-x)*(H-2*pad)/(mx-mn),z=Yc(0);
+const pts=D.map((e,i)=>X(i)+","+Yc(e[key])).join(" "),area="M"+X(0)+","+z+" L"+pts.replace(/ /g," L")+" L"+X(N-1)+","+z+" Z";
+$(id).innerHTML=`<defs><clipPath id="u${u}"><rect x="0" y="0" width="${W}" height="${z}"/></clipPath><clipPath id="d${u}"><rect x="0" y="${z}" width="${W}" height="${H-z}"/></clipPath></defs>
+<path d="${area}" fill="var(--pal)" opacity=".6" clip-path="url(#u${u})"/><path d="${area}" fill="var(--sp)" opacity=".6" clip-path="url(#d${u})"/>
+<line x1="${pad}" x2="${W-pad}" y1="${z}" y2="${z}" stroke="var(--mut)" stroke-dasharray="4 3"/>
+<polyline points="${pts}" fill="none" stroke="var(--fg)" stroke-width="1.5"/>
+<line class="mk" x1="0" x2="0" y1="${pad-8}" y2="${H-pad+8}" stroke="var(--fg)" stroke-width="2"/>
+<text x="${pad}" y="${pad-10}" fill="var(--pal)" font-size="12" font-weight="600">▲ Palmeiras à frente · máx. +${hi} (${D[v.indexOf(hi)].y})</text><text x="${pad}" y="${H-6}" fill="var(--sp)" font-size="12" font-weight="600">▼ São Paulo à frente · máx. +${-lo} (${D[v.indexOf(lo)].y})</text><text x="${W-pad}" y="${z-4}" text-anchor="end" fill="var(--mut)" font-size="11">empate</text>`;
+return i=>{const m=$(id).querySelector(".mk");m.setAttribute("x1",X(i));m.setAttribute("x2",X(i))}}
+const m1=chart("ch","l","a"),m2=chart("ch2","g","b");
+function show(i){const e=D[i],y=e.y;$("sl").value=i;$("yr").textContent=y;
+$("bp").style.width=(e.p/MAX*100)+"%";$("bs").style.width=(e.s/MAX*100)+"%";
+$("bp").textContent=e.p;$("bs").textContent=e.s;
+shelf("shp",TP,y,{Paulista:3});shelf("shs",TS,y,{});medal("shp",BP,LP,y);medal("shs",BS,LS,y);
+const pp=Object.keys(PEN).filter(k=>k<=y),pa=pp.filter(k=>PEN[k]=="p").length,pb=pp.length-pa;
+$("dr").textContent=e.d+" empates"+(pp.length?" (nos pênaltis: Palmeiras "+pa+" × "+pb+" São Paulo)":"")+" · gols: "+e.gp+" × "+e.gs+" (saldo "+(e.g>0?"Palmeiras "+f(e.g):e.g<0?"São Paulo "+f(-e.g):"zerado")+")";
+const L=$("ld");L.style.color=col(e.l);L.textContent=e.l>0?"Palmeiras lidera por "+e.l+(e.l>1?" vitórias":" vitória"):e.l<0?"São Paulo lidera por "+(-e.l)+(e.l<-1?" vitórias":" vitória"):"Confronto empatado";
+[strip,$("lp"),$("ls"),$("fp"),$("fs")].forEach(c=>[...c.children].forEach((x,j)=>x.classList.toggle("on",j===i)));
+const a=LP[y],b=LS[y];
+const li=(v,n)=>y<1960?"—":v?lab(v,y,n):"Não disputou",br=v=>v?fl(v):"—";
+$("ln").innerHTML=`<div class="t">Em ${y}</div><table><tr><th></th><th>Brasileirão</th><th>Libertadores</th></tr><tr><td style="color:var(--pal);font-weight:600">Palmeiras</td><td>${br(BP[y])}</td><td>${li(a,"Palmeiras")}</td></tr><tr><td style="color:var(--sp);font-weight:600">São Paulo</td><td>${br(BS[y])}</td><td>${li(b,"São Paulo")}</td></tr></table>`+(y<1960?'<div class="h2h">A Libertadores só começou em 1960.</div>':"")+(LH[y]?'<div class="h2h">Choque-Rei na Libertadores: '+LH[y]+"</div>":"")+((TP[y]||TS[y])?'<div class="h2h">🏆 Títulos no ano: '+[TP[y]?"Palmeiras ("+[...new Set(TP[y])].join(", ")+")":"",TS[y]?"São Paulo ("+[...new Set(TS[y])].join(", ")+")":""].filter(Boolean).join(" · ")+"</div>":"");
+m1(i);m2(i)}
+const lp=D.filter(e=>e.l>0).length,ls=D.filter(e=>e.l<0).length;
+const bp=D.reduce((a,e)=>e.l>a.l?e:a),bs=D.reduce((a,e)=>e.l<a.l?e:a),gb=D.reduce((a,e)=>e.g>a.g?e:a),gw=D.reduce((a,e)=>e.g<a.g?e:a);
+$("st").innerHTML=`<div class="card" style="border-left:4px solid var(--pal)"><b>${lp} anos</b>com o Palmeiras à frente em vitórias (maior vantagem: +${bp.l} em ${bp.y})</div>
+<div class="card" style="border-left:4px solid var(--sp)"><b>${ls} anos</b>com o São Paulo à frente em vitórias (maior vantagem: +${-bs.l} em ${bs.y})</div>
+<div class="card" style="border-left:4px solid var(--pal)"><b>${f(gb.g)} gols</b>maior saldo do Palmeiras (${gb.y})</div>
+<div class="card" style="border-left:4px solid var(--sp)"><b>${f(-gw.g)} gols</b>maior saldo do São Paulo (${gw.y})</div>
+`;
+
+const PA={"1986": 19835, "1987": 13408, "1988": 11644, "1989": 17029, "1990": 8186, "1991": 14702, "1992": 17873, "1993": 29288, "1994": 18960, "1995": 9745, "1999": 9812, "2007": 17730, "2009": 18552, "2010": 11511, "2011": 12692, "2012": 11983, "2014": 19755, "2015": 29633, "2016": 31662, "2017": 29881, "2018": 32951, "2019": 28332, "2022": 35943, "2023": 33220, "2024": 32146, "2025": 34722, "2026": 29416},SA={"1987": 12907, "1988": 10635, "1989": 17211, "1990": 18242, "1991": 22196, "1992": 20433, "1993": 22244, "1994": 8992, "1995": 6140, "2007": 28557, "2009": 26261, "2010": 14683, "2011": 21476, "2012": 24298, "2013": 23115, "2014": 28548, "2015": 20598, "2016": 22623, "2017": 35939, "2018": 34336, "2019": 29628, "2022": 30132, "2023": 43800, "2024": 38653, "2025": 28670, "2026": 26418};
+(function(){const W=700,H=230,l=44,r=10,t=12,b=26,y0=1987,y1=2026,mx=50000,X=y=>l+(y-y0)*(W-l-r)/(y1-y0),Y=v=>t+(1-v/mx)*(H-t-b);
+let g="";for(let v=0;v<=mx;v+=10000)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v/1000}k</text>`;
+[1990,2000,2010,2020,2026].forEach(y=>g+=`<text x="${X(y)}" y="${H-6}" text-anchor="${y==2026?"end":"middle"}" font-size="11" fill="var(--mut)">${y}</text>`);
+function line(M,B,c,n){let d="",pv=null,pts="";for(let y=y0;y<=y1;y++){const v=M[y];if(v){d+=(pv===y-1?"L":"M")+X(y)+","+Y(v);pv=y;const TT=n=="Palmeiras"?TP:TS,ch=!!TT[y];pts+=`<circle cx="${X(y)}" cy="${Y(v)}" r="${ch?5:3}" fill="${ch?"var(--gold)":c}" stroke="${c}"><title>${y} · ${n}: ${v.toLocaleString("pt-BR")} por jogo · Brasileirão: ${B[y]?fl(B[y]):"sem dado"}${ch?" · 🏆 "+[...new Set(TT[y])].join(", "):""}</title></circle>`}}
+return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`+pts}
+$("pubc").innerHTML=g+line(PA,BP,"var(--pal)","Palmeiras")+line(SA,BS,"var(--sp)","São Paulo")})();
+let t=null;function stop(){clearTimeout(t);t=null;$("pl").textContent="▶ Play"}
+function step(i){show(i);if(i>=N-1){stop();return}t=setTimeout(()=>step(i+1),+$("sp").value)}
+$("pl").onclick=()=>{if(t)return stop();let i=+$("sl").value;if(i>=N-1)i=0;$("pl").textContent="❚❚ Pausar";step(i)};
+$("sl").oninput=e=>{stop();show(+e.target.value)};
+show(0);
+</script></body></html>
