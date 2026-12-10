@@ -135,8 +135,13 @@ $(id).innerHTML=`<defs><clipPath id="u${u}"><rect x="0" y="0" width="${W}" heigh
 <line x1="${pad}" x2="${W-pad}" y1="${z}" y2="${z}" stroke="var(--mut)" stroke-dasharray="4 3"/>
 <polyline points="${pts}" fill="none" stroke="var(--fg)" stroke-width="1.5"/>
 <line class="mk" x1="0" x2="0" y1="${pad-8}" y2="${H-pad+8}" stroke="var(--fg)" stroke-width="2"/>
-<text x="${pad}" y="${pad-10}" fill="var(--pal)" font-size="12" font-weight="600">▲ Palmeiras à frente · máx. +${hi} (${D[v.indexOf(hi)].y})</text><text x="${pad}" y="${H-6}" fill="var(--sp)" font-size="12" font-weight="600">▼ São Paulo à frente · máx. +${-lo} (${D[v.indexOf(lo)].y})</text><text x="${W-pad}" y="${z-4}" text-anchor="end" fill="var(--mut)" font-size="11">empate</text>`;
-return i=>{const m=$(id).querySelector(".mk");m.setAttribute("x1",X(i));m.setAttribute("x2",X(i))}}
+<text x="${pad}" y="${pad-10}" fill="var(--pal)" font-size="12" font-weight="600">▲ Palmeiras à frente · máx. +${hi} (${D[v.indexOf(hi)].y})</text><text x="${pad}" y="${H-6}" fill="var(--sp)" font-size="12" font-weight="600">▼ São Paulo à frente · máx. +${-lo} (${D[v.indexOf(lo)].y})</text><text x="${pad-4}" y="${z+4}" text-anchor="end" fill="var(--mut)" font-size="11">0</text>
+<circle class="dt" r="4" fill="var(--fg)"/><g class="lb"><rect class="lbb" rx="4" height="20" fill="var(--bg)" stroke="var(--bd)"/><text class="lbt" font-size="12" font-weight="700"></text></g>
+<rect x="${pad}" y="0" width="${W-2*pad}" height="${H}" fill="transparent" style="cursor:crosshair" class="hit"/>`;
+const sv=$(id);const hit=sv.querySelector(".hit");if(hit)hit.onclick=hit.onmousemove=ev=>{const b=sv.getBoundingClientRect(),xx=(ev.clientX-b.left)*W/b.width;const i=Math.max(0,Math.min(N-1,Math.round((xx-pad)*(N-1)/(W-2*pad))));if(ev.type=="click"||!t){stop();show(i)}};
+return i=>{const sv=$(id),m=sv.querySelector(".mk");m.setAttribute("x1",X(i));m.setAttribute("x2",X(i));const val=D[i][key],y=Yc(val),d=sv.querySelector(".dt");if(!d)return;d.setAttribute("cx",X(i));d.setAttribute("cy",y);
+const txt=D[i].y+": "+(val>0?"Palmeiras +"+val:val<0?"São Paulo +"+(-val):"empate")+(u=="b"?" gols":""),tw=txt.length*6.6+12,lx=Math.min(Math.max(X(i)-tw/2,pad),W-pad-tw),ly=val>=0?Math.min(y+10,H-pad-4):Math.max(y-30,pad);
+sv.querySelector(".lbb").setAttribute("x",lx);sv.querySelector(".lbb").setAttribute("y",ly);sv.querySelector(".lbb").setAttribute("width",tw);const tt=sv.querySelector(".lbt");tt.setAttribute("x",lx+6);tt.setAttribute("y",ly+14);tt.setAttribute("fill",val>0?"var(--pal)":val<0?"var(--sp)":"var(--mut)");tt.textContent=txt}}
 const m1=chart("ch","l","a"),m2=chart("ch2","g","b");
 function show(i){const e=D[i],y=e.y;$("sl").value=i;$("yr").textContent=y;
 $("bp").style.width=(e.p/MAX*100)+"%";$("bs").style.width=(e.s/MAX*100)+"%";
