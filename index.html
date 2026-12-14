@@ -53,18 +53,23 @@ svg{width:100%;height:auto;display:block}
 #ln .t{font-weight:700;margin-bottom:4px}#ln .h2h{color:var(--mut);font-size:.82rem;margin-top:6px}
 .tt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}.tt th,.tt td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;font-variant-numeric:tabular-nums}.tt td:first-child,.tt th:first-child{text-align:left}.tt .w{font-weight:700}.tt tfoot td{font-weight:700;border-bottom:0}
 @media(max-width:560px){.leg2{margin-left:0}}
-#duel{min-height:0}#duel .dl{display:inline-block;margin:0 0 10px;padding:6px 12px;border-radius:8px;font-weight:700;color:#fff;animation:pop .7s ease}
+#dueln,#gol{min-height:1.4em}.shelf{min-height:52px !important;align-content:flex-start}
+#stx{max-width:420px;margin:4px 0 16px 138px;border:1px solid var(--bd);border-radius:10px;padding:4px 10px;min-height:188px}.sr{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;padding:3px 0;border-bottom:1px solid var(--bd);font-variant-numeric:tabular-nums}.sr:last-child{border-bottom:0}.sr>span:first-child{text-align:left}.sr>span:last-child{text-align:right}.sr .w{font-weight:800}.sl{text-align:center;font-size:.82rem;color:var(--mut)}.sl small{display:block;font-size:.72rem}.sl b{color:var(--fg)}
+@media(max-width:560px){#stx{margin-left:0}}
+#lc .lc{display:inline-block;padding:8px 14px;border-radius:10px;background:var(--fg);color:var(--bg);font-weight:600;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.18);animation:pop .6s ease}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(620px,calc(100vw - 32px));z-index:20;pointer-events:none;display:flex;flex-direction:column;gap:6px;align-items:center}#toast>div:empty{display:none}#duel{min-height:0}#duel .dl{display:inline-block;margin:0;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:6px 12px;border-radius:8px;font-weight:700;color:#fff;animation:pop .7s ease}
+#triv .tv{box-shadow:0 4px 14px rgba(0,0,0,.18);background:var(--bg) !important;border:1px solid var(--gold);border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--bg));border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:.9rem;animation:pop .6s ease;max-width:640px}#triv .tv b{display:block;font-size:.8rem;color:var(--gold);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
 .note{color:var(--mut);font-size:.78rem;margin-top:22px}
 </style></head><body><main>
 <h1>Choque-Rei: quem liderava o confronto direto</h1>
 <p class="sub">Palmeiras × São Paulo, vitórias, gols e títulos de 1930 a 2026</p>
 <div class="year" id="yr">1930</div>
-<div class="lead" id="ld"></div><div id="duel"></div>
+<div class="lead" id="ld"></div>
 <div class="row"><div class="name" style="color:var(--pal)">Palmeiras<small id="tp"></small></div><div class="track"><div class="bar" id="bp" style="background:var(--pal)">0</div></div></div>
 <div class="shelf" id="shp"></div>
 <div class="row"><div class="name" style="color:var(--sp)">São Paulo<small id="ts"></small></div><div class="track"><div class="bar" id="bs" style="background:var(--sp)">0</div></div></div>
 <div class="shelf" id="shs"></div>
-<div class="draws" id="dr"></div><div class="draws" id="dueln" style="margin-top:-12px"></div>
+<div id="stx"></div>
 <div class="ctl"><button id="pl">▶ Play</button><select id="sp" aria-label="Velocidade"><option value="1600" selected>Lento</option><option value="900">Normal</option><option value="400">Rápido</option></select><input type="range" id="sl" min="0" value="0" aria-label="Ano"></div>
 <h2>Quem liderava ao fim de cada ano</h2>
 <div id="strip"></div>
@@ -93,8 +98,8 @@ svg{width:100%;height:auto;display:block}
 <svg id="pubc" viewBox="0 0 700 230" role="img" aria-label="Média de público em casa no Brasileirão por ano"></svg>
 <div class="leg2" style="margin-left:0"><span><b style="background:var(--pal)"></b>Palmeiras</span><span><b style="background:var(--sp)"></b>São Paulo</span><span><b style="background:var(--gold);border-radius:50%;width:11px;height:11px"></b>Ano com título (clique/passe o mouse para ver qual)</span></div>
 <p class="hint" style="margin-top:6px">Média por jogo em casa (Transfermarkt). Anos sem linha têm dados incompletos; 2020 foi sem público.</p>
-<p class="note">Fontes: Wikipédia, CBF, sites dos clubes e imprensa (356 jogos até 12/09/2026). Vices contam Brasileirão, Libertadores, Copa do Brasil e Paulista; 3º lugar só no Brasileirão de pontos corridos.</p>
-</main>
+<p class="note">Fontes: jogos e totais conferidos com a Wikipédia (Choque-Rei: 356 jogos, 124 × 116, 116 empates, gols 468 × 448) e Transfermarkt (jogos, finais e público); Libertadores ano a ano: páginas "SE Palmeiras in international football" e "São Paulo FC in international football" (Wikipédia, com base no Almanaque do São Paulo, SPFCpedia e RSSSF); posições, títulos e vices das páginas da Wikipédia de cada competição e edição; curiosidades das páginas da Arrancada Heroica, do Morumbi e da história do Palmeiras. Vices contam Brasileirão, Libertadores, Copa do Brasil e Paulista; 3º lugar só no Brasileirão de pontos corridos.</p>
+<div id="toast"><div id="lc"></div><div id="duel"></div><div id="triv"></div></div></main>
 <script>
 const S={1930:"2-2 2-2 2-2",1931:"3-2 2-2 0-4",1932:"3-2",1933:"1-1 3-2 1-0",1934:"2-0 0-1 0-1",1935:"2-2",1936:"3-0",1937:"0-0 1-0",1938:"2-1 4-2 3-0 2-1 1-0",1939:"0-6 2-1 1-2",1940:"3-1 3-1 4-1",1941:"0-0 1-2",1942:"1-1 2-1 0-1 3-1",1943:"1-2 0-0 0-0",1944:"1-2 3-3 3-1",1945:"1-0 0-1 1-1",1946:"2-1 1-1 0-1",1947:"1-2 4-3 1-1",1948:"1-2 3-3",1949:"1-2 1-5 2-4",1950:"3-2 0-0 2-2 2-0",1951:"1-1 2-0 3-2 0-1",1952:"3-0 1-1 1-0 1-1 1-2 2-2",1953:"4-0 1-1 1-3",1954:"1-2 1-0 1-1 1-2",1955:"1-1 1-0 2-0",1956:"2-2 2-0 1-2 0-3 0-5 3-5",1957:"0-1 3-3 1-1 0-0 2-4 0-1",1958:"2-5 4-3 1-1 2-2",1959:"3-0 3-4 2-0 0-2",1960:"4-1 1-0 2-2 2-0",1961:"1-1 0-0 0-0",1962:"1-2 1-1 1-2 0-1 2-3 0-1",1963:"1-2 1-3 1-0",1964:"3-0 0-0 2-5",1965:"2-0 5-0 1-0 2-1",1966:"2-4 4-2 3-0",1967:"1-1 1-1 0-0",1968:"1-2 1-0 1-1 2-3",1969:"1-3 3-0 1-0 1-2",1970:"1-1 1-1 0-1 1-0 2-0",1971:"1-2 0-1 1-1",1972:"0-0 0-0 0-0 0-0 0-2",1973:"0-0 0-0 1-1 1-2",1974:"0-0 0-2 1-2 1-0 1-1 2-1",1975:"0-1 1-1 0-0 0-0",1976:"0-0 1-1 1-0 1-0 2-1",1977:"3-2 1-3 1-3 0-0 2-0",1978:"0-0 1-1 0-0",1979:"2-0 0-1 0-1 1-1 0-2",1980:"0-1 0-4 0-3",1981:"3-0 0-1 2-6",1982:"2-0 3-1",1983:"1-1 1-2 2-2 0-1",1984:"1-0 2-0 2-1 1-1",1985:"2-2 4-4 2-3 2-1",1986:"1-1 1-5 0-0 2-2",1987:"1-0 0-0 0-0 1-3 2-1",1988:"1-3 1-2 1-0 1-1",1989:"1-1 2-2",1990:"2-0 2-1",1991:"0-0 2-4 0-0",1992:"4-0 0-1 3-0 2-4 1-2",1993:"0-0 0-2 2-1 1-1 2-0",1994:"1-2 0-0 3-2 1-2 2-2",1995:"2-1 0-1 0-0 1-0 2-0",1996:"2-0 3-2 2-1",1997:"1-0 2-4 1-4 2-0",1998:"2-1 0-1 1-2 1-3 2-1",1999:"4-4 1-5 0-0",2000:"1-2 1-2 2-3 0-3 1-1 2-1",2001:"0-3 1-0",2002:"4-2 1-1 2-2 0-2 2-2 1-1",2004:"2-1 1-2",2005:"0-3 0-1 0-2 3-3 2-1",2006:"2-4 1-1 1-2 1-4 3-1",2007:"1-3 0-0 0-1",2008:"4-1 1-2 2-0 1-2 2-2",2009:"0-1 0-0 0-0",2010:"2-0 0-1 0-2",2011:"1-1 1-1 1-0",2012:"3-3 1-1 0-3",2013:"0-0",2014:"2-0 1-2 0-2",2015:"3-0 4-0 1-1",2016:"2-0 0-1 2-1",2017:"3-0 0-2 4-2",2018:"2-0 3-1 2-0",2019:"1-0 0-0 0-0 1-1 3-0",2020:"0-0 0-2",2021:"1-1 0-1 0-0 0-2 0-0 1-1 3-0 0-2",2022:"1-0 1-3 4-0 2-1 0-1 2-1 0-0",2023:"0-0 2-0 0-1 1-2 5-0",2024:"0-0 1-1 0-0 2-1",2025:"0-0 1-0 1-0 3-2",2026:"3-1 2-1 1-0 2-0"};
 const LP={1961:5,1968:5,1971:4,1973:1,1974:1,1979:1,1994:2,1995:3,1999:6,2000:5,2001:4,2005:2,2006:2,2009:3,2013:2,2016:1,2017:2,2018:4,2019:3,2020:6,2021:6,2022:4,2023:4,2024:2,2025:5,2026:6};
@@ -113,16 +118,32 @@ const TS={1931:["Paulista"],1943:["Paulista"],1945:["Paulista"],1946:["Paulista"
 function med(b,l,y){return{s:(b&&b[0]=="V"?1:0)+(l==5?1:0),b:(y>=2003&&b&&b[0]=="G"&&/3/.test(b)?1:0)}}
 const VX={shp:{1931:1,1935:1,1937:1,1939:1,1949:1,1951:1,1953:1,1954:1,1961:1,1964:1,1965:1,1969:1,1970:1,1971:1,1986:1,1992:1,1995:1,1996:1,1999:1,2015:1,2018:1,2021:1,2025:1},shs:{1930:1,1932:1,1933:1,1934:1,1938:1,1941:1,1944:1,1950:1,1952:1,1956:1,1958:1,1962:1,1963:1,1967:1,1972:1,1978:1,1982:1,1983:1,1994:1,1996:1,1997:1,2000:1,2003:1,2006:1,2019:1,2022:1}};
 function medal(id,B,L,y){let s=0,b=0;const X=VX[id];for(let k=1930;k<=y;k++){const m=med(B[k],L[k],k);s+=m.s+(X[k]||0);b+=m.b}const n=med(B[y],L[y],y);n.s+=X[y]||0;
-$(id).insertAdjacentHTML("beforeend",(s?'<span class="sv'+(n.s?' newm':'')+'">🥈 Vices '+s+'</span>':'')+(b?'<span class="bz'+(n.b?' newm':'')+'">🥉 3º lugar '+b+'</span>':''))}
+$(id).innerHTML=$(id).innerHTML.replace("<!--M-->",(s?'<span class="sv'+(n.s?' newm':'')+'">🥈 Vices '+s+'</span>':'')+(b?'<span class="bz'+(n.b?' newm':'')+'">🥉 3º lugar '+b+'</span>':''))}
 const PEN={1988:"s",2019:"s",2022:"s",2024:"s"};
 const PVP=[1931,1935,1937,1939,1949,1951,1953,1954,1961,1964,1965,1969,1970,1971,1986,1992,1995,1999,2015,2018,2021,2025],PVS=[1930,1932,1933,1934,1938,1941,1944,1950,1952,1956,1958,1962,1963,1967,1972,1978,1982,1983,1994,1996,1997,2003,2006,2019,2022],P3=[1930,1941,1943,1945,1973,1975,1977,1979,1982,1991,2006,2009,2011,2014,2017,2019],P4=[1938,1952,1955,1956,1957,1958,1960,1962,1967,1978,1981,1983,1984,1987,1990,1997,1998,2000,2003,2004,2016],S3=[1942,1954,1955,1959,1961,1969,1984,1988,1993,1999,2007,2008,2012,2013,2018,2025,2026],S4=[1947,1951,1977,1995,2009,2010,2011,2015,2017],CBP={1992:"Semifinal",1996:"Vice",1997:"Semifinal",1999:"Semifinal",2018:"Semifinal"},CBS={2000:"Vice",2002:"Semifinal",2012:"Semifinal",2015:"Semifinal",2020:"Semifinal",2022:"Semifinal"};
+const TRV={
+1939:"A maior goleada da história do clássico: Palestra Itália 0 a 6 São Paulo, em março de 1939, pelo Paulista.",
+1950:"Entre 1942 e 1950, os dois dividiram o Paulista: cinco títulos do São Paulo e quatro do Palmeiras. Foi nessa época que o jornalista Thomaz Mazzoni, da Gazeta Esportiva, batizou o clássico de Choque-Rei.",
+1965:"Maior goleada palmeirense no clássico: 5 a 0, em maio, pelo Torneio Rio-São Paulo. Em 7 de setembro, na inauguração do Mineirão, o Palmeiras inteiro, do técnico aos reservas, vestiu a camisa da Seleção Brasileira e venceu o Uruguai por 3 a 0, algo inédito no futebol brasileiro.",
+2023:"O Palmeiras repetiu sua maior goleada no clássico, 5 a 0 pelo Brasileirão. No mesmo ano, o São Paulo eliminou o Palmeiras nas quartas da Copa do Brasil e foi campeão.",
+1931:"Primeiro título paulista do São Paulo, ainda o \"São Paulo da Floresta\", com o Palestra Itália de vice. O clube fechou em 1935 e foi refundado no mesmo ano, mantendo o título.",
+1934:"Palestra Itália tricampeão paulista (1932, 1933 e 1934) e, nas três vezes, o vice foi o São Paulo.",
+1942:"Com o Brasil em guerra contra o Eixo, o Palestra Itália foi obrigado a mudar de nome e virou Palmeiras. Na primeira partida com o novo nome, entrou no Pacaembu com a bandeira do Brasil e venceu o São Paulo por 3 a 1 no jogo do título paulista; o São Paulo abandonou o campo no segundo tempo. É a Arrancada Heroica.",
+1951:"O Torneio Internacional de Clubes Campeões reuniu campeões da Europa e da América do Sul. O Palmeiras eliminou o Vasco, base da Seleção vice-campeã do mundo em 1950, e venceu a Juventus, uma das maiores equipes da época. O jogo decisivo da final teve 100.093 pessoas. Em 2014, documentos da FIFA chamaram o torneio de primeira competição mundial de clubes; em 2017, porém, o Conselho da FIFA definiu que só a Copa Intercontinental e o Mundial de Clubes dão o título de campeão mundial, e o debate continua.",
+1959:"Em plena era do Santos de Pelé, que ganhou 11 Paulistas entre 1955 e 1969, o Palmeiras foi campeão justamente sobre o Santos.",
+1970:"Fim de um jejum de 13 anos sem Paulista para o São Paulo. No período, o clube investiu toda a receita nas obras do Morumbi (1953–1970), deixando o time em segundo plano; o estádio só foi concluído em janeiro de 1970. Foi bicampeão em 1970 e 1971, nas duas vezes com o Palmeiras de vice.",
+1993:"Fim da fila: o Palmeiras não ganhava um título desde o Paulista de 1976, o jejum mais longo de sua história. Com a parceria com a Parmalat, venceu o Paulista com um 4 a 0 sobre o Corinthians na final e depois o Brasileirão.",
+1992:"Primeira Libertadores do São Paulo, seguida do Mundial contra o Barcelona. No ano seguinte, repetiu as duas conquistas, com o Milan na decisão.",
+1999:"Primeira Libertadores do Palmeiras, depois de perder as finais de 1961 e 1968.",
+2002:"Por isso nenhum dos dois aparece no Paulista: os grandes clubes disputaram o Torneio Rio-São Paulo e ficaram fora do estadual."};
+const LC={1981:"🔄 Pela primeira vez na história, o São Paulo passa à frente no confronto direto, depois de 49 anos de vantagem palmeirense (desde 1932).",1982:"🔄 A liderança do São Paulo durou um ano: o Palmeiras volta à frente.",1983:"🔄 O São Paulo retoma a ponta, de novo por apenas um ano.",1984:"🔄 O Palmeiras volta à frente e fica 21 anos na liderança.",2005:"🔄 O São Paulo assume a liderança e fica à frente por 14 anos (2005–2018), o período mais longo da história do lado tricolor.",2019:"🔄 Depois de 14 anos, o Palmeiras volta à frente.",2020:"🔄 Confronto empatado de novo.",2021:"🔄 O São Paulo volta à frente.",2022:"🔄 Confronto empatado de novo.",2024:"🔄 O Palmeiras retoma a liderança."};
 function duels(y){const o=[],has=(T,c)=>(T[y]||[]).includes(c);
 if(has(TP,"Paulista")&&PVS.includes(y))o.push(["p","Paulista"]);if(has(TS,"Paulista")&&PVP.includes(y))o.push(["s","Paulista"]);
 if(BP[y]&&BP[y][0]=="C"&&BS[y]=="V")o.push(["p","Brasileirão"]);if(BS[y]&&BS[y][0]=="C"&&BP[y]=="V")o.push(["s","Brasileirão"]);
 if(LP[y]==6&&LS[y]==5)o.push(["p","Libertadores"]);if(LS[y]==6&&LP[y]==5)o.push(["s","Libertadores"]);
 if(has(TP,"Copa do Brasil")&&CBS[y]=="Vice")o.push(["p","Copa do Brasil"]);if(has(TS,"Copa do Brasil")&&CBP[y]=="Vice")o.push(["s","Copa do Brasil"]);return o}
 function shelf(id,T,y,base){const c={...base};for(let k=1930;k<=y;k++)(T[k]||[]).forEach(t=>c[t]=(c[t]||0)+1);const nw=T[y]||[],tot=Object.values(c).reduce((a,b)=>a+b,0);
-$(id).innerHTML=(tot?'<span class="tot">🏆 '+tot+'</span>':'')+K.filter(k=>c[k]).map(k=>'<span class="'+(nw.includes(k)?'new':'')+'">'+k+' '+c[k]+'</span>').join("")}
+$(id).innerHTML=(tot?'<span class="tot">🏆 '+tot+'</span>':'')+'<!--M-->'+K.filter(k=>c[k]).map(k=>'<span class="'+(nw.includes(k)?'new':'')+'">'+k+' '+c[k]+'</span>').join("")}
 let p=0,s=0,d=0,gp=0,gs=0,tp=0,ts=0;const D=[];
 for(let y=1930;y<=2026;y++){(S[y]||"").split(" ").filter(Boolean).forEach(m=>{const[a,b]=m.split("-").map(Number);gp+=a;gs+=b;a>b?p++:a<b?s++:d++});if(LP[y]==6)tp++;if(LS[y]==6)ts++;D.push({y,p,s,d,gp,gs,l:p-s,g:gp-gs,tp,ts})}
 const N=D.length,MAX=Math.max(p,s)+2;
@@ -154,11 +175,15 @@ const m1=chart("ch","l","a"),m2=chart("ch2","g","b");
 function show(i){const e=D[i],y=e.y;$("sl").value=i;$("yr").textContent=y;
 $("bp").style.width=(e.p/MAX*100)+"%";$("bs").style.width=(e.s/MAX*100)+"%";
 $("bp").textContent=e.p;$("bs").textContent=e.s;
+$("lc").innerHTML=LC[y]?`<div class="lc">${LC[y]}</div>`:"";
+$("triv").innerHTML=TRV[y]?`<div class="tv"><b>Você sabia?</b>${TRV[y]}</div>`:"";
 {const dd=duels(y);$("duel").innerHTML=dd.map(([w,c])=>`<span class="dl" style="background:var(--${w=="p"?"pal":"sp"})">⚔️ ${w=="p"?(y<1942?"Palestra Itália":"Palmeiras"):"São Paulo"} campeão ${c=="Paulista"?"paulista":"da "+c} em cima do ${w=="p"?"São Paulo":(y<1942?"Palestra Itália":"Palmeiras")}</span>`).join(" ");
-let a=0,b=0;for(let k=1930;k<=y;k++)duels(k).forEach(([w])=>w=="p"?a++:b++);$("dueln").textContent=(a||b)?"Títulos com o rival como vice: Palmeiras "+a+" × "+b+" São Paulo":"";}
+let a=0,b=0;for(let k=1930;k<=y;k++)duels(k).forEach(([w])=>w=="p"?a++:b++);window._du=[a,b];}
 shelf("shp",TP,y,{Paulista:3});shelf("shs",TS,y,{});medal("shp",BP,LP,y);medal("shs",BS,LS,y);
 const pp=Object.keys(PEN).filter(k=>k<=y),pa=pp.filter(k=>PEN[k]=="p").length,pb=pp.length-pa;
-$("dr").textContent=e.d+" empates"+(pp.length?" (nos pênaltis: Palmeiras "+pa+" × "+pb+" São Paulo)":"")+" · gols: "+e.gp+" × "+e.gs+" (saldo "+(e.g>0?"Palmeiras "+f(e.g):e.g<0?"São Paulo "+f(-e.g):"zerado")+")";
+{let ga=0,gb=0;for(let k=1930;k<=y;k++)(S[k]||"").split(" ").filter(Boolean).forEach(m=>{const[x,z]=m.split("-").map(Number);if(x-z>=3)ga++;if(z-x>=3)gb++});window._go=[ga,gb];}
+{const row=(l,a,b,c)=>`<div class="sr"><span class="${a>b?"w":""}" style="color:var(--pal)">${a}</span><span class="sl">${l}${c?`<small>${c}</small>`:""}</span><span class="${b>a?"w":""}" style="color:var(--sp)">${b}</span></div>`;
+$("stx").innerHTML=row("Gols",e.gp,e.gs,"saldo "+(e.g>0?"Palmeiras +"+e.g:e.g<0?"São Paulo +"+(-e.g):"zerado"))+`<div class="sr"><span></span><span class="sl">Empates <b>${e.d}</b></span><span></span></div>`+row("Vitórias por 3+ gols",_go[0],_go[1])+row("Títulos com o rival de vice",_du[0],_du[1])+(pp.length?row("Decisões por pênaltis",pa,pb,"desde 1985"):"")}
 const L=$("ld");L.style.color=col(e.l);L.textContent=e.l>0?"Palmeiras lidera por "+e.l+(e.l>1?" vitórias":" vitória"):e.l<0?"São Paulo lidera por "+(-e.l)+(e.l<-1?" vitórias":" vitória"):"Confronto empatado";
 [strip,$("lp"),$("ls"),$("fp"),$("fs")].forEach(c=>[...c.children].forEach((x,j)=>x.classList.toggle("on",j===i)));
 const a=LP[y],b=LS[y];
@@ -183,7 +208,7 @@ function line(M,B,c,n){let d="",pv=null,pts="";for(let y=y0;y<=y1;y++){const v=M
 return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`+pts}
 $("pubc").innerHTML=g+line(PA,BP,"var(--pal)","Palmeiras")+line(SA,BS,"var(--sp)","São Paulo")})();
 let t=null;function stop(){clearTimeout(t);t=null;$("pl").textContent="▶ Play"}
-function step(i){show(i);if(i>=N-1){stop();return}t=setTimeout(()=>step(i+1),+$("sp").value)}
+function step(i){show(i);if(i>=N-1){stop();return}t=setTimeout(()=>step(i+1),+$("sp").value*((TRV[D[i].y]||LC[D[i].y])?3:1))}
 $("pl").onclick=()=>{if(t)return stop();let i=+$("sl").value;if(i>=N-1)i=0;$("pl").textContent="❚❚ Pausar";step(i)};
 $("sl").oninput=e=>{stop();show(+e.target.value)};
 show(0);
